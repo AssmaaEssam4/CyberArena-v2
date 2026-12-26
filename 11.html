@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080b13" />
+    <meta
+      name="description"
+      content="تعلّم الأمن السيبراني من خلال ألعاب ومستويات تفاعلية."
+    />
+    <title>Cyber Arena | عالم الأمن السيبراني</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <div class="background-effects" aria-hidden="true">
+      <span class="background-glow glow-one"></span>
+      <span class="background-glow glow-two"></span>
+      <span class="background-grid"></span>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Cyber Arena - الرئيسية">
+        <span class="brand-icon" aria-hidden="true">⌘</span>
+        <span class="brand-name">CYBER <b>ARENA</b></span>
+      </a>
+
+      <nav class="header-nav" aria-label="القائمة الرئيسية">
+        <a href="#levelsHeading">المستويات</a>
+        <button class="help-button" id="helpButton" type="button">
+          كيف ألعب؟
+        </button>
+      </nav>
+
+      <div class="header-stats" aria-label="إحصائيات اللاعب">
+        <div class="stat-chip">
+          <span class="stat-icon" aria-hidden="true">⚡</span>
+          <span>النقاط</span>
+          <b id="xp">0</b>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-icon" aria-hidden="true">🏆</span>
+          <span>المكتمل</span>
+          <b><span id="completedCount">0</span>/16</b>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section id="homeView" class="home-view">
+        <section class="hero" aria-labelledby="welcomeTitle">
+          <div class="hero-copy">
+            <span class="eyebrow">
+              <span class="live-dot"></span>
+              أكاديمية الأمن السيبراني التفاعلية
+            </span>
+
+            <h1 id="welcomeTitle">
+              أهلًا بك في عالم
+              <span class="hero-title-highlight">Cyber Security</span>
+            </h1>
+
+            <p class="hero-description">
+              العب، تعلّم، واختبر مهاراتك في حماية العالم الرقمي. أمامك 16
+              مستوى، وكل مستوى يقدّم تحديًا جديدًا.
+            </p>
+
+            <div class="hero-actions">
+              <button
+                class="btn primary hero-start"
+                id="continueButton"
+                type="button"
+              >
+                ابدأ رحلتك
+                <span aria-hidden="true">←</span>
+              </button>
+              <a class="btn secondary hero-map-link" href="#levelsHeading">
+                استكشف المستويات
+              </a>
+            </div>
+
+            <div class="hero-progress-card">
+              <div class="progress-label">
+                <span>تقدمك في الرحلة</span>
+                <b id="progressText">0%</b>
+              </div>
+              <div
+                class="progress-track"
+                role="progressbar"
+                aria-label="التقدم في المستويات"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <i id="progressBar"></i>
+              </div>
+              <div class="progress-caption">
+                <span>واصل التحدي لفتح المستوى التالي</span>
+                <span>16 مستوى</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-art" aria-label="شخصية تتعلم الأمن السيبراني">
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <div class="art-orbit orbit-three"></div>
+
+            <div class="art-label label-top">
+              <span>🛡️</span>
+              <span>حماية ذكية</span>
+            </div>
+
+            <div class="character">
+              <div class="character-shadow"></div>
+              <div class="character-hair"></div>
+              <div class="character-head">
+                <div class="character-ear ear-right"></div>
+                <div class="character-ear ear-left"></div>
+                <div class="character-face">
+                  <div class="face-blush blush-right"></div>
+                  <div class="face-blush blush-left"></div>
+                  <div class="glasses">
+                    <span></span>
+                    <i></i>
+                    <span></span>
+                  </div>
+                  <div class="character-smile"></div>
+                </div>
+              </div>
+              <div class="character-neck"></div>
+              <div class="character-body">
+                <div class="shirt-mark">C</div>
+              </div>
+              <div class="character-arm arm-right"></div>
+              <div class="character-arm arm-left"></div>
+              <div class="laptop">
+                <div class="laptop-screen">
+                  <span class="screen-code">&lt;/&gt;</span>
+                  <span class="screen-line line-one"></span>
+                  <span class="screen-line line-two"></span>
+                  <span class="screen-line line-three"></span>
+                </div>
+                <div class="laptop-base"></div>
+              </div>
+            </div>
+
+            <div class="art-label label-left">
+              <span>🔐</span>
+              <span>تحديات عملية</span>
+            </div>
+            <div class="art-label label-right">
+              <span>✨</span>
+              <span>تعلّم ممتع</span>
+            </div>
+            <span class="floating-symbol symbol-one" aria-hidden="true"
+              >01</span
+            >
+            <span class="floating-symbol symbol-two" aria-hidden="true"
+              >&lt;/&gt;</span
+            >
+          </div>
+        </section>
+
+        <section class="learning-path" aria-labelledby="levelsHeading">
+          <div class="section-heading">
+            <div class="section-title-group">
+              <span class="eyebrow">خريطة رحلتك</span>
+              <h2 id="levelsHeading">اختر تحديك التالي</h2>
+              <p>أكمل اللعبة والاختبار لفتح المستوى الذي يليه.</p>
+            </div>
+            <div class="level-count-badge">
+              <span class="count-number">16</span>
+              <span>مستوى تدريبي</span>
+            </div>
+          </div>
+
+          <!-- بطاقات المستويات التي ينشئها JavaScript -->
+          <div id="levelGrid" class="level-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="how-it-works" aria-labelledby="howHeading">
+          <div class="section-heading compact-heading">
+            <div class="section-title-group">
+              <span class="eyebrow">طريقة اللعب</span>
+              <h2 id="howHeading">ثلاث خطوات نحو الاحتراف</h2>
+            </div>
+          </div>
+
+          <div class="steps-grid">
+            <article class="step-card">
+              <span class="step-number">01</span>
+              <span class="step-icon" aria-hidden="true">🎮</span>
+              <h3>العب وتعلّم</h3>
+              <p>جرّب نشاطًا تفاعليًا مرتبطًا بموضوع المستوى.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-number">02</span>
+              <span class="step-icon" aria-hidden="true">📝</span>
+              <h3>أجب عن الاختبار</h3>
+              <p>أجب عن عشرة أسئلة لمراجعة المعلومات التي تعلمتها.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-number">03</span>
+              <span class="step-icon" aria-hidden="true">🚀</span>
+              <h3>افتح المستوى التالي</h3>
+              <p>احصل على سبع إجابات صحيحة للانتقال إلى تحدٍ جديد.</p>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <section id="gameView" class="game-view" hidden>
+        <button class="btn back-button" id="homeButton" type="button">
+          <span aria-hidden="true">→</span>
+          العودة إلى المستويات
+        </button>
+
+        <div class="mission-layout">
+          <aside class="mission-info">
+            <div class="mission-topline">
+              <span id="levelLabel" class="level-number">LEVEL 01</span>
+              <span class="mission-status-dot"></span>
+            </div>
+
+            <div id="missionIcon" class="mission-icon" aria-hidden="true">
+              🔐
+            </div>
+            <span class="mission-kicker">مهمتك الحالية</span>
+            <h1 id="missionTitle">عنوان المستوى</h1>
+            <p id="missionDescription">وصف المستوى يظهر هنا.</p>
+
+            <div class="mission-note">
+              <span class="note-icon" aria-hidden="true">💡</span>
+              <span id="missionProgress">
+                أكمل اللعبة التفاعلية لفتح اختبار هذا المستوى.
+              </span>
+            </div>
+
+            <div class="mission-decoration" aria-hidden="true">
+              <span>01</span>
+              <span>CYBER MISSION</span>
+            </div>
+          </aside>
+
+          <section class="activity-panel" aria-labelledby="activityTitle">
+            <div class="activity-heading">
+              <div>
+                <span id="activityEyebrow" class="eyebrow">منطقة اللعب</span>
+                <h2 id="activityTitle">اللعبة التفاعلية</h2>
+              </div>
+              <span id="phasePill" class="phase-pill">اللعبة التفاعلية</span>
+            </div>
+
+            <div class="activity-intro">
+              <span class="intro-mark" aria-hidden="true">✦</span>
+              <p>
+                ركّز في المهمة، واختر إجابتك بعناية. يمكنك المحاولة مرة أخرى.
+              </p>
+            </div>
+
+            <div id="activity"></div>
+            <div id="feedback" class="feedback" aria-live="polite"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="resultView" class="result-view" hidden>
+        <div class="result-card">
+          <div class="result-confetti" aria-hidden="true">✦　✧　✦</div>
+          <div id="resultIcon" class="result-icon" aria-hidden="true">🏆</div>
+          <span class="eyebrow">نتيجة التحدي</span>
+          <h1 id="resultTitle">نتيجتك</h1>
+          <p id="resultText"></p>
+
+          <div class="result-score-note">
+            <span aria-hidden="true">🎯</span>
+            <span>تذكّر: تحتاج إلى 7 إجابات صحيحة من 10 لاجتياز المستوى.</span>
+          </div>
+
+          <div class="result-actions">
+            <button class="btn primary" id="nextButton" type="button">
+              ابدأ المستوى التالي ←
+            </button>
+            <button class="btn secondary" id="resultHomeButton" type="button">
+              العودة للمستويات
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="#">CYBER ARENA</a>
+      <span>تعلّم، جرّب، واحمِ العالم الرقمي</span>
+      <span class="footer-mark">صُنع للتعلّم بطريقة ممتعة ✦</span>
+    </footer>
+
+    <dialog id="helpDialog" class="help-dialog">
+      <form method="dialog">
+        <button class="dialog-close" aria-label="إغلاق" type="submit">×</button>
+        <span class="eyebrow">طريقة اللعب</span>
+        <h2>كيف تبدأ رحلتك؟</h2>
+        <ol>
+          <li>اختر مستوى متاحًا من خريطة المستويات.</li>
+          <li>أكمل اللعبة التفاعلية الموجودة داخل المستوى.</li>
+          <li>أجب عن أسئلة الاختبار العشرة.</li>
+          <li>عند الحصول على 7 إجابات صحيحة، سيفتح المستوى التالي.</li>
+        </ol>
+      </form>
+    </dialog>
+  </body>
+</html>
